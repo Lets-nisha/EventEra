@@ -4,6 +4,10 @@ exports.getAllEvent = async (req, res) => {
   try {
     const filters = {};
 
+    if (req.query.search) {
+      filters.title = { $regex: req.query.search, $options: "i" };
+    }
+
     if (req.query.category) {
       filters.category = req.query.category;
     }
@@ -17,21 +21,22 @@ exports.getAllEvent = async (req, res) => {
     }
 
     const events = await Event.find(filters);
-
     res.json(events);
   } catch (err) {
+    console.error("Error in getAllEvent:", err);
     res.status(500).json({ err: err.message });
   }
 };
 
 exports.getEventById = async (req, res) => {
   try {
-    const event = await Event.fineById(req.params.id);
+    const event = await Event.findById(req.params.id);
     if (!event) {
-      return res.status(404).json({ err: "Event not fount" });
+      return res.status(404).json({ err: "Event not found" });
     }
     res.json(event);
   } catch (err) {
+    console.error("Error in getEventById:", err);
     res.status(500).json({ err: err.message });
   }
 };
@@ -39,30 +44,37 @@ exports.getEventById = async (req, res) => {
 exports.createEvent = async (req, res) => {
   const {
     title,
+    description,
     discription,
     date,
     location,
     category,
     totalSeats,
     ticketPrice,
+    image,
     imageUrl,
   } = req.body;
+
   try {
     const event = await Event.create({
       title,
-      discription,
+      discription: discription || description,
       date,
       location,
       category,
-      totalSeats,
-      ticketPrice,
-      imageUrl,
+      totalSeats: Number(totalSeats),
+      availableSeats: Number(totalSeats),
+      ticketPrice: Number(ticketPrice),
+      imageUrl: imageUrl || image || "https://unsplash.com",
+      createdAtBy: req.user._id || req.user.id,
     });
     res.status(201).json(event);
   } catch (err) {
+    console.error("Error in createEvent:", err);
     res.status(500).json({ err: err.message });
   }
 };
+
 
 exports.updateEvent = async (req, res) => {
   const {
@@ -77,7 +89,7 @@ exports.updateEvent = async (req, res) => {
   } = req.body;
 
   try {
-    const event = await Event.fineByIdAndUpdate(
+    const event = await Event.findByIdAndUpdate(
       req.params.id,
       {
         title,
@@ -94,20 +106,20 @@ exports.updateEvent = async (req, res) => {
     if (!event) return res.status(404).json({ err: "Event not found" });
     res.json(event);
   } catch (err) {
+    console.error("Error in updateEvent:", err);
     res.status(500).json({ err: err.message });
   }
 };
 
-
-exports.deleteEvent = async (req, res)=>{
-    try{
-        const event = await Event.findByIdAndDelete(req.params.id);
-        if(!event){
-            return res.status(404).json({err: "Event not found" });
-        }
-        res.json({message: " Event deleted successfully"});
-    }catch(err){
-    res.status(500).json({ err: err.message });
-
+exports.deleteEvent = async (req, res) => {
+  try {
+    const event = await Event.findByIdAndDelete(req.params.id);
+    if (!event) {
+      return res.status(404).json({ err: "Event not found" });
     }
-}
+    res.json({ message: "Event deleted successfully" });
+  } catch (err) {
+    console.error("Error in deleteEvent:", err);
+    res.status(500).json({ err: err.message });
+  }
+};
