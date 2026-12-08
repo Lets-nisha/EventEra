@@ -40,79 +40,78 @@ const Home = () => {
     <div className="min-h-screen bg-[#faf9f6] text-[#172033]">
       {/* HERO SECTION - SPLIT DESIGN */}
 
-      <section className="px-5 py-10 md:px-12 lg:px-20 lg:py-16">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
-          {/* Left Content */}
-
-          <div>
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full bg-orange-100 px-5 py-2 text-sm font-bold text-orange-700">
+      <section className="flex items-center overflow-x-hidden px-5 pt-28 pb-8 md:px-12 md:pt-24 lg:min-h-screen lg:px-20 lg:pt-24 lg:pb-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-2 lg:gap-10">
+          {/* Left Content  */}
+          <div className="order-2 lg:order-1">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-orange-100 px-4 py-1.5 text-xs font-bold text-orange-700 lg:text-sm">
               <FaStar />
               YOUR NEXT EXPERIENCE STARTS HERE
             </div>
 
-            <h1 className="text-5xl font-black leading-[1.15] tracking-tight md:text-6xl lg:text-7xl">
-              Life is an
+            <h1 className="text-4xl font-black leading-[1.1] tracking-tight md:text-5xl lg:text-6xl">
+              Life is an <span className="text-[#f07836]">Event.</span>
               <br />
-              <span className="text-[#f07836]">Event.</span>
-              <br />
-              Make it
-              <br />
+              Make it{" "}
               <span className="font-serif italic font-medium">Memorable.</span>
             </h1>
 
-            <p className="mt-7 max-w-lg text-base leading-8 text-gray-500 md:text-lg">
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-gray-500 md:text-base">
               From live concerts to inspiring conferences, discover experiences
               that bring people together. Find something amazing happening near
               you.
             </p>
 
             {/* Search */}
-
-            <div className="mt-9 flex max-w-xl items-center rounded-2xl border border-gray-200 bg-white p-2 shadow-lg shadow-gray-200/50">
-              <FaSearch className="ml-4 text-xl text-[#f07836]" />
+            <div className="mt-6 flex max-w-xl items-center rounded-2xl border border-gray-200 bg-white p-1.5 shadow-lg shadow-gray-200/50">
+              <FaSearch className="ml-3.5 text-lg text-[#f07836]" />
 
               <input
                 type="text"
                 placeholder="Search for an event..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="min-w-0 flex-1 bg-transparent px-4 py-4 text-sm outline-none md:text-base"
+                className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-sm outline-none md:text-base"
               />
 
               <button
                 type="button"
-                className="rounded-xl bg-[#f07836] px-5 py-4 font-bold text-white transition hover:bg-[#d85f21]"
+                className="rounded-xl bg-[#f07836] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#d85f21] md:text-base"
               >
                 Search
               </button>
             </div>
 
             {/* Small stats */}
-
-            <div className="mt-10 flex flex-wrap gap-8 border-t border-gray-200 pt-8">
+            <div className="mt-6 flex flex-wrap gap-8 border-t border-gray-200 pt-5">
               <div>
-                <h3 className="text-3xl font-black">01.</h3>
-                <p className="mt-1 text-sm text-gray-500">Discover Events</p>
+                <h3 className="text-2xl font-black">01</h3>
+                <p className="mt-0.5 text-xs text-gray-500 md:text-sm">
+                  Discover Events
+                </p>
               </div>
 
               <div>
-                <h3 className="text-3xl font-black">02.</h3>
-                <p className="mt-1 text-sm text-gray-500">Book Your Seat</p>
+                <h3 className="text-2xl font-black">02</h3>
+                <p className="mt-0.5 text-xs text-gray-500 md:text-sm">
+                  Book Your Seat
+                </p>
               </div>
 
               <div>
-                <h3 className="text-3xl font-black">03.</h3>
-                <p className="mt-1 text-sm text-gray-500">Enjoy Moments</p>
+                <h3 className="text-2xl font-black">03</h3>
+                <p className="mt-0.5 text-xs text-gray-500 md:text-sm">
+                  Enjoy Moments
+                </p>
               </div>
             </div>
           </div>
 
-          {/* Right Image Design */}
+          {/* Right Image Design  */}
+          <div className="relative order-1 mx-auto w-full max-w-lg lg:order-2">
+            <div className="absolute -right-5 -top-5 h-32 w-32 rounded-full bg-orange-200/70 blur-3xl" />
 
-          <div className="relative mx-auto w-full max-w-xl">
-            <div className="absolute -right-5 -top-5 h-40 w-40 rounded-full bg-orange-200/70 blur-3xl" />
-
-            <div className="relative h-[420px] overflow-hidden rounded-[35px] bg-gray-200 shadow-2xl md:h-[530px]">
+            <div className="relative h-[340px] overflow-hidden rounded-[30px] bg-gray-200 shadow-2xl md:h-[420px] lg:h-[440px]">
               <img
                 src="https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=1200"
                 alt="Live Music Event"
@@ -121,40 +120,41 @@ const Home = () => {
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 
-              <div className="absolute bottom-8 left-8 text-white">
-                <span className="rounded-full bg-[#f07836] px-4 py-2 text-xs font-bold uppercase tracking-wider">
+              <div className="absolute bottom-6 left-6 text-white">
+                <span className="rounded-full bg-[#f07836] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider">
                   Featured Experience
                 </span>
 
-                <h2 className="mt-4 text-3xl font-black md:text-4xl">
+                <h2 className="mt-3 text-2xl font-black md:text-3xl">
                   Feel The Music.
                 </h2>
 
-                <p className="mt-2 text-sm text-gray-200">
+                <p className="mt-1 text-xs text-gray-200 md:text-sm">
                   Discover unforgettable live experiences.
                 </p>
               </div>
             </div>
 
-            {/* Floating Card */}
-
-            <div className="absolute -left-5 top-12 rounded-2xl bg-white p-5 shadow-xl md:-left-12">
+            {/* Floating Card 1 */}
+            <div className="absolute left-3 top-5 rounded-2xl bg-white p-3.5 shadow-xl sm:-left-5 sm:top-8 md:-left-8">
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-xl text-[#f07836]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-lg text-[#f07836]">
                   <FaTicketAlt />
                 </div>
 
                 <div>
-                  <p className="text-xs text-gray-400">Your experience</p>
-                  <h3 className="font-black">Starts Here!</h3>
+                  <p className="text-[11px] text-gray-400">Your experience</p>
+                  <h3 className="text-sm font-black">Starts Here!</h3>
                 </div>
               </div>
             </div>
 
-            <div className="absolute -bottom-5 right-5 rounded-2xl bg-[#172033] px-6 py-5 text-white shadow-xl">
-              <p className="text-xs text-gray-400">Make memories</p>
-
-              <h3 className="mt-1 text-xl font-bold">Live More. Enjoy More.</h3>
+            {/* Floating Card 2 */}
+            <div className="absolute -bottom-4 right-3 rounded-2xl bg-[#172033] px-4 py-3.5 text-white shadow-xl sm:right-5">
+              <p className="text-[11px] text-gray-400">Make memories</p>
+              <h3 className="mt-0.5 text-base font-bold">
+                Live More. Enjoy More.
+              </h3>
             </div>
           </div>
         </div>
